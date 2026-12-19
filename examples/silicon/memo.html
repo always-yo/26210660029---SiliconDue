@@ -1,72 +1,107 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>砺算芯片（虚构）投资备忘录</title><style>*{box-sizing:border-box}
-:root{--ink:#102e39;--teal:#136453;--muted:#52676d;--rule:#cdd9d6;--sand:#ebe0cb}
-body{margin:0;background:#e4e9e8;color:var(--ink);font:15px/1.62 "Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
-section{background:#fffefa;width:min(840px,100%);margin:26px auto;padding:36px 49px 24px;box-shadow:0 3px 18px #16332c12;display:flex;flex-direction:column}
-header,footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.05em}
-header{padding-bottom:13px;border-bottom:2px solid var(--ink)}
-header b{font-size:17px;color:var(--ink)}
-main{flex:1}
-.over{font:700 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.18em;color:var(--teal);margin-top:22px}
-h1{font-size:31px;line-height:1.28;margin:8px 0 7px;letter-spacing:-.045em}
-.sub{color:var(--muted);font-size:15px;margin-bottom:17px}
-h3{font-size:16px;margin:17px 0 7px;line-height:1.45;color:var(--ink)}
-p{margin:0 0 7px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);background:#133e41;color:white;margin:16px 0 17px;padding:19px 6px}
-.kpis>div{padding:0 16px;border-right:1px solid #658481}
-.kpis>div:last-child{border:0}
-.kpis strong{display:block;font:600 31px/1.2 "Segoe UI","Microsoft YaHei",sans-serif}
-.kpis small{font-size:11px;color:#d7eae5}
-aside{background:#eaf1eb;border-left:3px solid #26715d;margin:13px 0;padding:12px 16px}
-aside h3{color:var(--teal);margin:0 0 4px}
-aside p{margin:0}
-aside b{font-weight:500}
-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55}
-th,td{text-align:left;padding:8px 8px;vertical-align:top;border-bottom:1px solid var(--rule)}
-th{font-weight:600;font-size:12px;background:#edf1ee;color:var(--muted)}
-td:first-child{font-weight:600;min-width:64px} 
-td{overflow-wrap:anywhere}
-#p1 table td:first-child{width:16%}
-#p2 table td:not(:first-child),#p2 table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-#p3 table:first-of-type td:nth-child(3){width:90px;font-weight:600;color:var(--teal)}
-#p3 table:first-of-type td:first-child{min-width:34px}
-#p3 table:first-of-type td:nth-child(2){width:44%}
-#p4 table td:first-child{min-width:108px}
-.note{font-size:12px;color:var(--muted)}
-.note h3{font-size:13px;color:var(--teal);margin-bottom:2px}
-a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
-.src{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:12px;line-height:1.48}
-.src em{font:600 12px/1.6 "Segoe UI",sans-serif;color:var(--teal)}
-.src small{font-size:10px;color:var(--muted)}
-.src p{margin:2px 0 0}
-footer{border-top:1px solid var(--rule);padding-top:10px;margin-top:20px}
-.bridge{display:flex;gap:10px;background:#f4f4ee;padding:12px 16px 7px}
-.step{flex:1;text-align:center}
-.plot{height:57px;border-bottom:1px solid #c4cecc;position:relative}
-.plot i{width:48%;left:26%;position:absolute;background:#3b806c}
-.plot i.neg{background:#af7048}
-.step strong,.step b{font-size:14px}
-.step small{display:block;color:var(--muted);font-size:11px}
-.sign{padding-top:9px;font-size:12px;line-height:2.15}
-.interactive{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
-.interactive input{vertical-align:middle;accent-color:var(--teal)}
-.interactive output{display:block;font-size:13px;color:var(--teal)}
-@page{size:A4;margin:0}
-@media print{
-*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{background:white;font-size:10.2pt;line-height:1.57}
-section{box-shadow:none;width:210mm;min-height:296mm;padding:12mm 14mm 9mm;margin:0;break-after:page}
-section:last-of-type{break-after:auto}
-h1{font-size:23pt}
-h3{margin:13px 0 5px}
-.over{margin-top:17px}.sub{margin-bottom:12px}
-table{font-size:9.2pt}td,th{padding:7px}
-aside{margin:11px 0}
-tr,.src,aside,.kpis,.bridge{break-inside:avoid}
-.interactive{display:none}
-}
-@media screen and (max-width:600px){section{margin:0 0 12px;padding:22px 16px}.kpis>div{padding:0 6px}.kpis strong{font-size:22px}h1{font-size:25px}table{font-size:12px}td,th{padding:5px}.sub{font-size:13px}}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>砺算芯片（虚构）投资备忘录</title><style>* { box-sizing: border-box; }
 
-</style><body><section id="p1"><header><b>芯鉴　SiliconDue</b><span>模拟测量记录　/　IC RESEARCH</span></header><main><div class="over">INVESTMENT MEMORANDUM</div><h1>砺算芯片（虚构）：边缘推理模块</h1><div class="sub">工业现场的板级功耗尚待测量</div><aside><h3>研究判断</h3><p>已有记录仅覆盖实验室工况。生产现场的功耗需要在客户产线连续测量，并记录负载和温度。</p></aside><h3>业务与治理</h3><table><thead><tr><th>议题</th><th>调查结果</th></tr></thead><tbody><tr><td>投资命题</td><td>降低工业视觉终端的推理能耗。</td></tr><tr><td>团队与治理</td><td>案例未提供团队履历。</td></tr><tr><td>股东与董事会</td><td>案例未提供股权表。</td></tr><tr><td>交易条件</td><td>仅研究模块功耗，未涉及融资条款。</td></tr></tbody></table><div class="text"><h3>优先尽调事项</h3><p>取满负载班次的现场日志，记录温度、模型及精度。</p></div><div class="note"><h3>资料来源与范围</h3><p>案例公司及测量数据均为虚构。 实验室测试条件为 25°C、批量 1、INT8。</p></div><div class="note"><h3>市场空间</h3><p>测算可服务市场还需统计目标工厂数量和可安装模块的工位数。</p></div></main><footer><span>芯鉴研究　/　投委会讨论稿</span><b>01 / 03</b></footer></section><section id="p2"><header><b>芯鉴　SiliconDue</b><span>模拟测量记录　/　IC RESEARCH</span></header><main><div class="over">EVIDENCE REVIEW</div><h1>技术与商业主张核验</h1><div class="sub">编号对应研究委托书中的原句。</div><div class="kpis"><div><strong>1</strong><small>有据支持</small></div><div><strong>0</strong><small>与证据冲突</small></div><div><strong>1</strong><small>证据不足</small></div></div><h3>主张核验底稿</h3><table><thead><tr><th>ID</th><th>原始主张</th><th>结论</th><th>证据</th></tr></thead><tbody><tr><td>C01</td><td>25°C、批量 1、INT8 负载下板级功耗小于 15 W。</td><td>有据支持</td><td>T1 · 12.00 W</td></tr><tr><td>C02</td><td>客户产线全天运行的板级功耗也小于 15 W。</td><td>证据不足</td><td>无同口径证据；相关但口径不同：T1</td></tr></tbody></table><div class="note"><h3>核验规则</h3><p>对标条件包括同精度、同算子、同温度；良率、量产与客户验收。不同工况的观测单独列示。</p></div></main><footer><span>芯鉴研究　/　投委会讨论稿</span><b>02 / 03</b></footer></section><section id="p3"><header><b>芯鉴　SiliconDue</b><span>模拟测量记录　/　IC RESEARCH</span></header><main><div class="over">DILIGENCE &amp; SOURCES</div><h1>待核事项与资料索引</h1><div class="sub"></div><h3>尽调分工</h3><table><thead><tr><th>责任组</th><th>需要取得的原始材料</th></tr></thead><tbody><tr><td>交付组 / C02</td><td>取满负载班次的现场日志，记录温度、模型及精度。</td></tr></tbody></table><h3>资料索引</h3><div class="src"><em>T1</em><div><b>合成实验记录 R-01</b>　<small>样例温度 25°C，批量 1，INT8</small><p>模拟记录给出在特定负载下的板级功耗 12 W；没有现场功耗记录。</p></div></div><div class="note"><h3>会议议程</h3><p>C02、C01。</p></div><div class="note"><h3>审批状态</h3><p>本报告供立项讨论。投资评级与交易审批由投委会另行决定。</p></div></main><footer><span>芯鉴研究　/　投委会讨论稿</span><b>03 / 03</b></footer></section><script>document.querySelectorAll('.interactive').forEach(box=>{
+body {
+    margin: 0;
+    color: #111;
+    background: #f2f2f2;
+    font: 15px/1.65 "Times New Roman", "SimSun", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    width: min(850px, 100%);
+    margin: 24px auto;
+    padding: 40px 56px 28px;
+    background: #fff;
+}
+
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+}
+
+header { border-bottom: 1px solid #222; padding-bottom: 8px; }
+footer { border-top: 1px solid #888; padding-top: 7px; margin-top: 25px; }
+main { flex: 1; }
+
+h1, h2, h3 { color: #111; line-height: 1.35; }
+h1, h2, h3, .brief th { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-weight: 600; }
+h1 { font-size: 29px; margin: 25px 0 8px; }
+h2 { font-size: 24px; margin: 22px 0 9px; }
+h3 { font-size: 16px; margin: 20px 0 6px; }
+p { margin: 0 0 6px; }
+.sub { margin-bottom: 18px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    font-size: 14px;
+    line-height: 1.52;
+}
+
+th, td {
+    padding: 8px 9px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #ccc;
+    overflow-wrap: anywhere;
+}
+
+thead th { border-bottom: 1px solid #777; }
+tbody tr:last-child > * { border-bottom: 0; }
+
+.brief th { width: 21%; }
+.brief td { padding-left: 13px; }
+.brief td p:last-child { margin-bottom: 0; }
+
+.numbers td, .numbers th { font-variant-numeric: tabular-nums; }
+.numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: right; }
+.ledger td:first-child, .ledger td:nth-child(3), .assignments td:first-child { white-space: nowrap; }
+
+.note, .src { font-size: 13px; }
+.note h3 { font-size: 14px; margin-bottom: 4px; }
+a { color: inherit; text-underline-offset: 2px; }
+
+.src { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ccc; }
+.src em { font-style: normal; min-width: 20px; }
+.src p { margin: 2px 0 0; }
+
+aside { margin: 14px 0 0; }
+aside b { font-weight: normal; }
+.interactive { border-top: 1px solid #ccc; margin-top: 12px; padding-top: 10px; }
+.interactive input { vertical-align: middle; accent-color: #111; }
+.interactive output { display: block; font-size: 13px; }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+    body { background: #fff; font-size: 11pt; line-height: 1.58; }
+    section { width: 210mm; min-height: 295.5mm; margin: 0; padding: 13mm 17mm 10mm; break-after: page; }
+    section:last-of-type { break-after: auto; }
+    header, footer { font-size: 9.5pt; }
+    h1 { font-size: 21pt; }
+    h2 { font-size: 18pt; }
+    h3 { font-size: 11.5pt; margin-top: 16px; break-after: avoid; }
+    table { font-size: 10.5pt; }
+    th, td { padding: 8px 8px; }
+    .brief th, .brief td { padding-top: 12px; padding-bottom: 12px; }
+    .note, .src { font-size: 10pt; }
+    tr, .src, aside { break-inside: avoid; }
+    .interactive { display: none; }
+}
+
+@media screen and (max-width: 600px) {
+    section { margin: 0 0 10px; padding: 20px 16px; }
+    h1 { font-size: 24px; }
+    th, td { padding: 5px; }
+    .brief th { width: 27%; }
+}
+</style><body><section id="p1"><header><span>投资备忘录</span><span>砺算芯片（虚构）　模拟测量记录</span></header><main><h1>砺算芯片（虚构）：边缘推理模块</h1><p class="sub">工业现场的板级功耗尚待测量</p><table class="brief"><tbody><tr><th scope="row">资料来源</th><td><p>案例公司及测量数据均为虚构。实验室测试条件为 25°C、批量 1、INT8。</p></td></tr><tr><th scope="row">投资命题</th><td><p>降低工业视觉终端的推理能耗。</p></td></tr><tr><th scope="row">团队</th><td><p>案例未提供团队履历。</p></td></tr><tr><th scope="row">业务概况</th><td><p>工业现场的板级功耗尚待测量</p><p>测算可服务市场还需统计目标工厂数量和可安装模块的工位数。</p></td></tr><tr><th scope="row">股东与董事会</th><td><p>案例未提供股权表。</p></td></tr><tr><th scope="row">重点尽调事项</th><td><p>取满负载班次的现场日志，记录温度、模型及精度。</p></td></tr><tr><th scope="row">交易条款</th><td><p>仅研究模块功耗，未涉及融资条款。</p></td></tr></tbody></table></main><footer><span>芯鉴研究　投委会讨论稿</span><span>1 / 3</span></footer></section><section id="p2"><header><span>投资备忘录</span><span>砺算芯片（虚构）　模拟测量记录</span></header><main><h2>技术与商业主张核验</h2><p class="sub">编号对应研究委托书中的原句。</p><div class="text"><p>共 2 项，1 项有据支持，0 项与证据冲突，1 项证据不足。</p></div><h3>主张核验底稿</h3><table class="ledger"><thead><tr><th>ID</th><th>原始主张</th><th>结论</th><th>证据</th></tr></thead><tbody><tr><td>C01</td><td>25°C、批量 1、INT8 负载下板级功耗小于 15 W。</td><td>有据支持</td><td>T1 · 12.00 W</td></tr><tr><td>C02</td><td>客户产线全天运行的板级功耗也小于 15 W。</td><td>证据不足</td><td>无同口径证据；相关但口径不同：T1</td></tr></tbody></table><div class="note"><h3>核验规则</h3><p>对标条件包括同精度、同算子、同温度；良率、量产与客户验收。不同工况的观测单独列示。</p></div></main><footer><span>芯鉴研究　投委会讨论稿</span><span>2 / 3</span></footer></section><section id="p3"><header><span>投资备忘录</span><span>砺算芯片（虚构）　模拟测量记录</span></header><main><h2>尽调安排与参考资料</h2><h3>尽调分工</h3><table class="assignments"><thead><tr><th>责任组</th><th>需要取得的原始材料</th></tr></thead><tbody><tr><td>交付组 / C02</td><td>取满负载班次的现场日志，记录温度、模型及精度。</td></tr></tbody></table><h3>资料索引</h3><div class="src"><em>T1</em><div><b>合成实验记录 R-01</b>　<small>样例温度 25°C，批量 1，INT8</small><p>模拟记录给出在特定负载下的板级功耗 12 W；没有现场功耗记录。</p></div></div><div class="note"><h3>会议议程</h3><p>C02、C01。</p></div><div class="note"><h3>审批状态</h3><p>本报告供立项讨论。投资评级与交易审批由投委会另行决定。</p></div></main><footer><span>芯鉴研究　投委会讨论稿</span><span>3 / 3</span></footer></section><script>document.querySelectorAll('.interactive').forEach(box=>{
       const el=box.querySelector('input'), out=box.querySelector('output'), a=box.dataset;
       function refresh(){const v=Number(el.value),net=a.runs*a.labor*v/100-a.opex;
         out.textContent=v+'%　年净节省 '+(net/10000).toFixed(2)+' 万元　'+(net>0?'回收期 '+(a.cost/net).toFixed(2)+' 年':'无法回收');}
