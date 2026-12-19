@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-19T17:39:30+00:00",
+  "run_utc": "2026-12-19T22:33:52+00:00",
   "engine": "llama.cpp b13521 CPU",
   "weights": "Qwen2.5-0.5B-Instruct Q4_K_M",
   "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
@@ -39,8 +39,8 @@
       ],
       "approval": "待人工签批",
       "inputs": {
-        "case.json": "f16cd1112804c4624191087adc63e7822c0a40f853537c38046c556e8c24b86c",
-        "brief.md": "b59d41999879957cffdcfe7ee2a44066e6e59fa0f7252c2e7c9571601ea7048c",
+        "case.json": "cb3b5752d62fac2877fc3e5c01736ab91de4dc0192851d04d425cf3976316c51",
+        "brief.md": "ac54c4a40d26939c6eececfe94cb6bb91931b01c57bca8495f2ebb922f442fd0",
         "robotics.json": "1309496470a8452d869023dde467b4280f4b3a805dd80041e08ba0d915fb5ae4"
       }
     },
@@ -86,7 +86,7 @@
       ],
       "approval": "待人工签批",
       "inputs": {
-        "case.json": "f16cd1112804c4624191087adc63e7822c0a40f853537c38046c556e8c24b86c",
+        "case.json": "cb3b5752d62fac2877fc3e5c01736ab91de4dc0192851d04d425cf3976316c51",
         "narrative.txt": "75e99435b4f7261429f899f8b49e28bbf39471eac7f8de56212c58d8477b6293",
         "robotics.json": "1309496470a8452d869023dde467b4280f4b3a805dd80041e08ba0d915fb5ae4"
       }

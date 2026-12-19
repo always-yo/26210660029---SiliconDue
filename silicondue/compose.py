@@ -28,13 +28,13 @@ def pages(case, report):
         front.append(block("call","研究判断",
             f'销量{direction}，品类均价{price}。按整条产品线计算，销量变动对应 {bridge["volume"]/10000:+.2f} 亿元，均价变动对应 {bridge["price"]/10000:+.2f} 亿元。要把品类增长归因于工业巡检客户复购，还需取得分场景、分客户的订单与回款记录。[{financial["source"]}]'))
     else:
-        front.append(block("call","研究判断",case["question"]+" 现有材料的适用范围见逐项核验。"))
-    front.append(block("table","投委会速览",(["议题","本轮可以采用的判断"],[
+        front.append(block("call","研究判断","已有记录仅覆盖实验室工况。生产现场的功耗需要在客户产线连续测量，并记录负载和温度。" if case["sector"]=="semiconductor" else case["question"]))
+    front.append(block("table","业务与治理",(["议题","调查结果"],[
         ["投资命题",case["vision"]],["团队与治理",case["team"]+f' [{case["team_source"]}]' if case["team_source"] else case["team"]],
         ["股东与董事会",case["governance"]+(f' [{case["governance_source"]}]' if case["governance_source"] else "")],
         ["交易条件",case["terms"]+(f' [{case["terms_source"]}]' if case["terms_source"] else "")]])))
-    front.append(block("text","下一次会议需要解决什么",report["risks"][0]["next"] if report["risks"] else "所有登记命题已核验，负责人仍需确认研究范围与审批结论。"))
-    front.append(block("note","资料边界",case["basis"]+" "+case["note"]))
+    front.append(block("text","优先尽调事项",report["risks"][0]["next"] if report["risks"] else "所有登记命题已核验，负责人仍需确认研究范围与审批结论。"))
+    front.append(block("note","资料来源与范围",case["basis"]+" "+case["note"]))
     s.append(("INVESTMENT MEMORANDUM",case["company"]+"："+case["division"],case["question"],front))
     analysis = []
     if bridge:
@@ -50,35 +50,36 @@ def pages(case, report):
         analysis.append(block("note","计算口径","用收入除以销量取得未舍入均价。销量效应按上年均价计算，均价效应按本年销量计算。混合均价同时受型号结构和成交价影响。"))
     if report["payback"]:
         cfg, pb = case["scenario"],report["payback"]
-        analysis.append(block("text","客户为何会买第二台？",
-            f'设一个站点投入 {cfg["investment"]/10000:g} 万元，每年 {cfg["runs"]} 次任务，每次可节省 {cfg["labor"]} 元，每年另付运维费 {cfg["opex"]/10000:g} 万元。只有实际免去人工并通过验收的任务计入节省。以下均为教学假设，未取得客户报价。'))
+        analysis.append(block("text","巡检站点的成本假设",
+            f'设一个站点投入 {cfg["investment"]/10000:g} 万元，每年 {cfg["runs"]} 次任务，每次可节省 {cfg["labor"]} 元，每年另付运维费 {cfg["opex"]/10000:g} 万元。只有实际免去人工并通过验收的任务计入节省。上述参数仅用于情景测算。'))
         analysis.append(block("table","买方回收期敏感性",(["有效替代率","年度净节省","静态回收期"],[
             [f'{r["rate"]:g}%',f'{r["net"]/10000:.2f} 万元',f'{r["years"]:.2f} 年' if r["years"] is not None else "无法回收"] for r in pb["rows"]])))
         analysis.append(block("scenario",f'{cfg["years"]} 年回本门槛',dict(cfg=cfg,pb=pb)))
     front.append(block("note","市场空间",case["market"]))
-    s.append(("ECONOMICS","经营质量与客户回本门槛" if bridge else "商业假设与信息缺口",
-              "发行人经营数据与客户侧假设采用两套口径。" if bridge else "核对付费场景与底层假设。",analysis))
+    if analysis:
+        s.append(("ECONOMICS","销售增长与单站回收期" if bridge else "商业假设与信息缺口",
+              "销售数据取自发行人披露，单站回收期按假设采购成本测算。" if bridge else "核对付费场景与底层假设。",analysis))
     checks = [block("kpi","",[[str(counts[a]),a] for a in (SUPPORTED,CONFLICT,INSUFFICIENT)])]
     checks.append(block("ledger","主张核验底稿",ledger))
     if case["competitors"]:
-        checks.append(block("table","竞标时应怎样比",(["平台","公开信息","同场核验要求"],[
+        checks.append(block("table","同类巡检平台",(["平台","公开信息","同场核验要求"],[
             [r[0],r[1]+" ["+r[3]+"]",r[2]] for r in case["competitors"]])))
-    checks.append(block("note","核验规则","本赛道核验关注"+"；".join(report["benchmark_lens"])+"。每条主张先匹配指标、范围和单位，再比数值。厂商规格保留其来源属性，客户现场表现另取记录。"))
-    s.append(("EVIDENCE REVIEW","哪些主张经得起核验？","原句来自模拟委托书，编号可回查输入与审计记录。",checks))
+    checks.append(block("note","核验规则","对标条件包括"+"；".join(report["benchmark_lens"])+"。不同工况的观测单独列示。"))
+    s.append(("EVIDENCE REVIEW","技术与商业主张核验","编号对应研究委托书中的原句。",checks))
     end = []
     if report["risks"]:
-        end.append(block("table","红队尽调清单",(["责任组","需要取得的原始材料"],[
+        end.append(block("table","尽调分工",(["责任组","需要取得的原始材料"],[
             [r["owner"]+" / "+r["id"],r["next"]] for r in report["risks"]])))
-    end.append(block("sources","外部情报与出处",case["sources"]))
+    end.append(block("sources","资料索引",case["sources"]))
     if report["search"]:
         for group in report["search"]:
             end.append(block("leads",group["service"]+" · "+group["state"],group["results"]))
     model = report["deliberation"]
-    end.append(block("note","会议议程",model["mode"]+"。建议讨论顺序为 "+" → ".join(model["agenda"])+"。"+(f'反方提问（待复核） {model["review_id"]}：{model["question"]}' if model["question"] else "")))
+    end.append(block("note","会议议程","、".join(model["agenda"])+"。"+(f'优先核实 {model["review_id"]}。{model["question"]}' if model["question"] else "")))
     if report["changes"]:
         end.append(block("table","与上次运行的差异",(["主张","变动前","变动后"],[[v["id"],describe(v["before"]),describe(v["after"])] for v in report["changes"]])))
-    end.append(block("sign","负责人审批","待人工签署。核对高优先级缺口后，选择补件、进入现场尽调或归档。"))
-    s.append(("DILIGENCE & SOURCES","下一轮尽调与签批","客户交付包保留可回访的出处和具体的补件责任。",end))
+    end.append(block("note","审批状态","本报告供立项讨论。投资评级与交易审批由投委会另行决定。"))
+    s.append(("DILIGENCE & SOURCES","待核事项与资料索引","",end))
     return s
 
 
@@ -130,8 +131,6 @@ def markdown(case, sections):
                 lines.extend(f'- 待核验线索 [{v["title"]}]({v["url"]})' for v in d)
             else:
                 lines.append(d)
-                if k=="sign":
-                    lines.append("团队评分 ___ /10　业务评分 ___ /10　处置意见 ______　签批人及日期 ______")
     return "\n".join(lines)+"\n"
 
 
@@ -172,8 +171,6 @@ def html_block(b):
         return head+''.join(items)
     if k=="leads":
         return head+'<ul>'+''.join('<li><a href="'+e(v["url"])+'">'+e(v["title"])+'</a>（待核验）</li>' for v in d)+'</ul>'
-    if k=="sign":
-        return '<aside>'+head+'<p>'+e(d)+'</p><div class="sign">团队评分 ____ /10　 业务评分 ____ /10　　处置意见 __________<br>签批人 __________________　　日期 __________________</div></aside>'
     if k=="call":
         return '<aside>'+head+'<p>'+e(d)+'</p></aside>'
     return '<div class="'+e(k)+'">'+head+'<p>'+e(d)+'</p></div>'

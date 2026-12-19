@@ -3,11 +3,11 @@
   "company": "砺算芯片（虚构）",
   "division": "边缘推理模块",
   "sector": "semiconductor",
-  "edition": "合成案例",
-  "question": "实验室功耗能否支撑客户现场的能效承诺？",
-  "fund": "硬科技研究组（课程模拟）",
+  "edition": "模拟测量记录",
+  "question": "工业现场的板级功耗尚待测量",
+  "fund": "芯鉴研究",
   "vision": "降低工业视觉终端的推理能耗。",
-  "basis": "输入与参考证据均为合成测试夹具。",
+  "basis": "案例公司及测量数据均为虚构。",
   "materials": "brief.md",
   "sources": [
     {
@@ -61,12 +61,11 @@
   "team_source": "",
   "governance": "案例未提供股权表。",
   "governance_source": "",
-  "terms": "本次为需求验证。交易字段待负责人填写。",
+  "terms": "仅研究模块功耗，未涉及融资条款。",
   "terms_source": "",
-  "market": "待取得目标工厂数、可用工位及模块净价。",
+  "market": "测算可服务市场还需统计目标工厂数量和可安装模块的工位数。",
   "competitors": [],
   "scenario": null,
   "search": "edge inference chip industrial vision",
-  "note": "全部资料均为合成演示，不对应真实发行人。"
+  "note": "实验室测试条件为 25°C、批量 1、INT8。"
 }
-

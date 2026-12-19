@@ -5,10 +5,10 @@
   "mode": "snapshot",
   "model": null,
   "approval": "待人工签批",
-  "as_of": "输入与参考证据均为合成测试夹具。",
+  "as_of": "案例公司及测量数据均为虚构。",
   "inputs": {
-    "case.json": "193c429cc98a78965b817e32ec9850ef7f3add4afb4a5443fb3270d2a49ce5a9",
-    "brief.md": "9264049ac69297a3f436ec7babe364f0aa9c2a494766fc9af2edf4f569711dd2",
+    "case.json": "314f6451d661995eea2222e4fc9857d9da7ab8253dbbd659647f4b3d6cf755f2",
+    "brief.md": "a06f21e870805c2cba3db30662e61bd6ce7f37d824bb99cc9df14b9635cb2395",
     "semiconductor.json": "3cb25ba2c3c0dce3752ee692e9271bfce2fce1b7d0008e089efc80577b4c1341"
   },
   "source_register": [
@@ -42,7 +42,7 @@
       "impact": "核验实验室规格",
       "owner": "硬件组",
       "next": "复查同批次板卡功耗仪原始记录。",
-      "line": 7,
+      "line": 5,
       "bound_contract": true,
       "status": "有据支持",
       "reason": "同口径证据满足命题。 来源属性：合成记录。",
@@ -66,7 +66,7 @@
       "impact": "判断现场散热预算",
       "owner": "交付组",
       "next": "取满负载班次的现场日志，记录温度、模型及精度。",
-      "line": 8,
+      "line": 6,
       "bound_contract": true,
       "status": "证据不足",
       "reason": "有相关观测，型号、工况、期间或数值边界不足以支持原句。",
@@ -90,7 +90,7 @@
       "impact": "判断现场散热预算",
       "owner": "交付组",
       "next": "取满负载班次的现场日志，记录温度、模型及精度。",
-      "line": 8,
+      "line": 6,
       "bound_contract": true,
       "status": "证据不足",
       "reason": "有相关观测，型号、工况、期间或数值边界不足以支持原句。",
@@ -141,5 +141,5 @@
     ]
   ],
   "changes": [],
-  "run_utc": "2026-12-19T17:39:42+00:00"
+  "run_utc": "2026-12-19T22:34:04+00:00"
 }

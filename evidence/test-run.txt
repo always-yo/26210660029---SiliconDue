@@ -20,6 +20,6 @@ test_six_claim_outcomes (test_system.Workflow.test_six_claim_outcomes) ... ok
 test_synthetic_fact_in_real_case_is_rejected (test_system.Workflow.test_synthetic_fact_in_real_case_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.100s
+Ran 20 tests in 0.139s
 
 OK

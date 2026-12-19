@@ -2,14 +2,14 @@
 <title id="title">芯鉴团队与投委会交付流程</title><desc id="desc">委托材料与公开原文经过核验、计算、红队和编辑，由投委会签批。新证据进入下一轮复核。</desc>
 <style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#153b40}.a{font-size:25px;font-weight:700}.b{font-size:15px}.s{font:600 12px Arial;letter-spacing:1.5px;fill:#26715d}.box{fill:#fff;stroke:#c0cfcb;stroke-width:1.5}.edge{fill:none;stroke:#4b7769;stroke-width:2.2;marker-end:url(#arrow)}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b7769"/></marker></defs>
-<rect width="1080" height="556" fill="#fafbf6"/><text class="s" x="33" y="37">SILICONDUE  /  OPERATING MODEL</text><text class="a" x="33" y="79">一条主张从委托书走到投委会，需要哪些交接？</text>
-<g><rect class="box" x="33" y="120" width="258" height="112" rx="6"/><text class="s" x="53" y="149">INTAKE</text><text class="a" x="53" y="183">委托材料 → 原句</text><text class="b" x="53" y="211">抽取组保留原文、编号和位置</text></g>
-<g><rect class="box" x="33" y="260" width="258" height="120" rx="6"/><text class="s" x="53" y="292">RESEARCH</text><text class="a" x="53" y="326">公开原文 → 事实</text><text class="b" x="53" y="354">研究组检索，负责人审定口径</text></g>
+<rect width="1080" height="556" fill="#fafbf6"/><text class="s" x="33" y="37">SILICONDUE  /  OPERATING MODEL</text><text class="a" x="33" y="79">投资研究流程与审批权限</text>
+<g><rect class="box" x="33" y="120" width="258" height="112" rx="6"/><text class="s" x="53" y="149">INTAKE</text><text class="a" x="53" y="183">登记待核主张</text><text class="b" x="53" y="211">抽取组保留原文、编号和位置</text></g>
+<g><rect class="box" x="33" y="260" width="258" height="120" rx="6"/><text class="s" x="53" y="292">RESEARCH</text><text class="a" x="53" y="326">登记公开来源</text><text class="b" x="53" y="354">研究组检索，负责人审定口径</text></g>
 <path class="edge" d="M291 176 H326 V239 H365"/><path class="edge" d="M291 320 H326 V239 H365"/>
 <g><rect x="369" y="168" width="305" height="149" rx="6" fill="#e4eeea" stroke="#aac3b6"/><text class="s" x="390" y="200">VERIFICATION + COMPUTATION</text><text class="a" x="390" y="239">逐项核验与复算</text><text class="b" x="390" y="269">匹配型号、期间、单位与数值边界</text><text class="b" x="390" y="293">输出证据状态、价量桥和回本门槛</text></g>
 <path class="edge" d="M674 240 H728"/>
-<g><rect class="box" x="733" y="168" width="310" height="149" rx="6"/><text class="s" x="753" y="200">CHALLENGE + EDIT</text><text class="a" x="753" y="239">红队提问，编辑排议程</text><text class="b" x="753" y="270">未解主张 → 责任组与补件清单</text><text class="b" x="753" y="294">控制器写入数字和来源</text></g>
+<g><rect class="box" x="733" y="168" width="310" height="149" rx="6"/><text class="s" x="753" y="200">CHALLENGE + EDIT</text><text class="a" x="753" y="239">反方审阅与议程排序</text><text class="b" x="753" y="270">列明待核事项、补件材料和责任组</text><text class="b" x="753" y="294">控制器写入数字和来源</text></g>
 <path class="edge" d="M885 317 V359"/>
 <rect x="733" y="364" width="310" height="100" rx="6" fill="#153e41"/><text x="753" y="400" style="fill:#b9d9c9;font:600 12px Arial;letter-spacing:1.5px">HUMAN APPROVAL</text><text x="753" y="437" style="font-size:23px;font-weight:bold;fill:white">负责人 / IC 决定是否推进</text>
 <path class="edge" d="M733 418 H158 V385"/><text class="b" x="340" y="407">补充原始凭证后，新版与旧台账逐条比较</text>
-<path d="M33 492 H1043" stroke="#c0cfcb"/><text class="b" x="33" y="527">赛道包提供检索词、关注维度和补件优先级。运行框架保管出处、校验结果和版本；签批权保留给人。</text></svg>
+<path d="M33 492 H1043" stroke="#c0cfcb"/><text class="b" x="33" y="527">行业配置规定检索词和补件顺序。程序记录来源与核验结果，投委会负责最终审批。</text></svg>
