@@ -63,7 +63,7 @@ def pages(case, report):
     if case["competitors"]:
         checks.append(block("table","竞标时应怎样比",(["平台","公开信息","同场核验要求"],[
             [r[0],r[1]+" ["+r[3]+"]",r[2]] for r in case["competitors"]])))
-    checks.append(block("note","核验规则","每条主张先匹配指标、范围和单位，再比数值。公开的厂商参数保留其来源属性；客户现场表现需要在相同场景另取记录。"))
+    checks.append(block("note","核验规则","本赛道核验关注"+"；".join(report["benchmark_lens"])+"。每条主张先匹配指标、范围和单位，再比数值。厂商规格保留其来源属性，客户现场表现另取记录。"))
     s.append(("EVIDENCE REVIEW","哪些主张经得起核验？","原句来自模拟委托书，编号可回查输入与审计记录。",checks))
     end = []
     if report["risks"]:

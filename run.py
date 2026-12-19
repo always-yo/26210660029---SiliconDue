@@ -54,7 +54,7 @@ def compile_case(path, mode="snapshot", model=None, previous=None, raw=None):
     report=dict(schema=1,company=case["company"],sector=sector,mode=mode,
                 model=model,approval="待人工签批",as_of=case["basis"],
                 inputs={p.name:digest(p) for p in (path,brief_path,pack_path)},
-                source_register=case["sources"],intake=intake,search=findings,ledger=ledger,risks=risks,
+                source_register=case["sources"],benchmark_lens=pack["lens"],intake=intake,search=findings,ledger=ledger,risks=risks,
                 bridge=bridge,payback=payback(case["scenario"]),deliberation=decision,
                 handoffs=[["Researcher","外部资料",len(sources)],["Extractor","主张",len(claims)],
                           ["Verifier","核验",len(ledger)],["RedTeam","补件",len(risks)],

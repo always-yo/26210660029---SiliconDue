@@ -117,7 +117,7 @@
       "metric": "endurance",
       "scope": "B2.customer.inspection",
       "unit": "小时",
-      "op": ">",
+      "op": ">=",
       "value": 4,
       "impact": "判断能否覆盖一个巡检班次",
       "owner": "交付组",
