@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+:root{--ink:#102e39;--teal:#136453;--muted:#52676d;--rule:#cdd9d6;--sand:#ebe0cb}
+body{margin:0;background:#e4e9e8;color:var(--ink);font:15px/1.62 "Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
+section{background:#fffefa;width:min(840px,100%);margin:26px auto;padding:36px 49px 24px;box-shadow:0 3px 18px #16332c12;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.05em}
+header{padding-bottom:13px;border-bottom:2px solid var(--ink)}
+header b{font-size:17px;color:var(--ink)}
+main{flex:1}
+.over{font:700 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.18em;color:var(--teal);margin-top:22px}
+h1{font-size:31px;line-height:1.28;margin:8px 0 7px;letter-spacing:-.045em}
+.sub{color:var(--muted);font-size:15px;margin-bottom:17px}
+h3{font-size:16px;margin:17px 0 7px;line-height:1.45;color:var(--ink)}
+p{margin:0 0 7px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);background:#133e41;color:white;margin:16px 0 17px;padding:19px 6px}
+.kpis>div{padding:0 16px;border-right:1px solid #658481}
+.kpis>div:last-child{border:0}
+.kpis strong{display:block;font:600 31px/1.2 "Segoe UI","Microsoft YaHei",sans-serif}
+.kpis small{font-size:11px;color:#d7eae5}
+aside{background:#eaf1eb;border-left:3px solid #26715d;margin:13px 0;padding:12px 16px}
+aside h3{color:var(--teal);margin:0 0 4px}
+aside p{margin:0}
+aside b{font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55}
+th,td{text-align:left;padding:8px 8px;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:12px;background:#edf1ee;color:var(--muted)}
+td:first-child{font-weight:600;min-width:64px} 
+td{overflow-wrap:anywhere}
+#p1 table td:first-child{width:16%}
+#p2 table td:not(:first-child),#p2 table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+#p3 table:first-of-type td:nth-child(3){width:90px;font-weight:600;color:var(--teal)}
+#p3 table:first-of-type td:first-child{min-width:34px}
+#p3 table:first-of-type td:nth-child(2){width:44%}
+#p4 table td:first-child{min-width:108px}
+.note{font-size:12px;color:var(--muted)}
+.note h3{font-size:13px;color:var(--teal);margin-bottom:2px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+.src{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:12px;line-height:1.48}
+.src em{font:600 12px/1.6 "Segoe UI",sans-serif;color:var(--teal)}
+.src small{font-size:10px;color:var(--muted)}
+.src p{margin:2px 0 0}
+footer{border-top:1px solid var(--rule);padding-top:10px;margin-top:20px}
+.bridge{display:flex;gap:10px;background:#f4f4ee;padding:12px 16px 7px}
+.step{flex:1;text-align:center}
+.plot{height:57px;border-bottom:1px solid #c4cecc;position:relative}
+.plot i{width:48%;left:26%;position:absolute;background:#3b806c}
+.plot i.neg{background:#af7048}
+.step strong,.step b{font-size:14px}
+.step small{display:block;color:var(--muted);font-size:11px}
+.sign{padding-top:9px;font-size:12px;line-height:2.15}
+.interactive{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.interactive input{vertical-align:middle;accent-color:var(--teal)}
+.interactive output{display:block;font-size:13px;color:var(--teal)}
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:white;font-size:10.2pt;line-height:1.57}
+section{box-shadow:none;width:210mm;min-height:296mm;padding:12mm 14mm 9mm;margin:0;break-after:page}
+section:last-of-type{break-after:auto}
+h1{font-size:23pt}
+h3{margin:13px 0 5px}
+.over{margin-top:17px}.sub{margin-bottom:12px}
+table{font-size:9.2pt}td,th{padding:7px}
+aside{margin:11px 0}
+tr,.src,aside,.kpis,.bridge{break-inside:avoid}
+.interactive{display:none}
+}
+@media screen and (max-width:600px){section{margin:0 0 12px;padding:22px 16px}.kpis>div{padding:0 6px}.kpis strong{font-size:22px}h1{font-size:25px}table{font-size:12px}td,th{padding:5px}.sub{font-size:13px}}
+
