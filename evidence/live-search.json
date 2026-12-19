@@ -1,0 +1,35 @@
+{
+  "company": "宇树科技",
+  "run_utc": "2026-12-19T17:28:50+00:00",
+  "mode": "live",
+  "search": [
+    {
+      "service": "Crossref",
+      "state": "有候选",
+      "results": [
+        {
+          "title": "Autonomous Industrial Inspection with Quadruped Robots: A Systematic Literature Review",
+          "url": "https://doi.org/10.3390/robotics15100204",
+          "service": "Crossref"
+        },
+        {
+          "title": "OHEI: Offline Hierarchical Embodied Intelligence for Real-World Quadruped Industrial Inspection",
+          "url": "https://doi.org/10.1109/icarm69740.2026.11774569",
+          "service": "Crossref"
+        },
+        {
+          "title": "QRIVAS: Quadruped Robot‐Based Intelligent Visual Acquisition System for Bridge Component Inspection",
+          "url": "https://doi.org/10.1002/rob.70245",
+          "service": "Crossref"
+        }
+      ]
+    },
+    {
+      "service": "Bing News RSS",
+      "state": "不可用，保留快照",
+      "error": "ParseError",
+      "results": []
+    }
+  ],
+  "approval": "待人工签批"
+}

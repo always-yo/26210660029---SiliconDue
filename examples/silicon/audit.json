@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "company": "砺算芯片（虚构）",
+  "sector": "semiconductor",
+  "mode": "snapshot",
+  "model": null,
+  "approval": "待人工签批",
+  "as_of": "输入与参考证据均为合成测试夹具。",
+  "inputs": {
+    "case.json": "60039d6bb46dedc024e41240e50b9a710c07b461cc694c7ec33c8c9044e8a8a1",
+    "brief.md": "9264049ac69297a3f436ec7babe364f0aa9c2a494766fc9af2edf4f569711dd2",
+    "semiconductor.json": "3cb25ba2c3c0dce3752ee692e9271bfce2fce1b7d0008e089efc80577b4c1341"
+  },
+  "source_register": [
+    {
+      "id": "T1",
+      "name": "合成实验记录 R-01",
+      "kind": "合成记录",
+      "url": "",
+      "loc": "样例温度 25°C，批量 1，INT8",
+      "note": "模拟记录给出在特定负载下的板级功耗 12 W；没有现场功耗记录。"
+    }
+  ],
+  "intake": {
+    "method": "带编号材料",
+    "unit": "Markdown 行号"
+  },
+  "search": [],
+  "ledger": [
+    {
+      "id": "C01",
+      "text": "25°C、批量 1、INT8 负载下板级功耗小于 15 W。",
+      "metric": "power",
+      "scope": "lab.25C.batch1.int8",
+      "unit": "W",
+      "op": "<",
+      "value": 15,
+      "impact": "核验实验室规格",
+      "owner": "硬件组",
+      "next": "复查同批次板卡功耗仪原始记录。",
+      "line": 7,
+      "bound_contract": true,
+      "status": "有据支持",
+      "reason": "同口径证据满足命题。 来源属性：合成记录。",
+      "refs": [
+        "T1"
+      ],
+      "observed": [
+        "T1 · 12.00 W"
+      ],
+      "related": []
+    },
+    {
+      "id": "C02",
+      "text": "客户产线全天运行的板级功耗也小于 15 W。",
+      "metric": "power",
+      "scope": "field.24h",
+      "unit": "W",
+      "op": "<",
+      "value": 15,
+      "impact": "判断现场散热预算",
+      "owner": "交付组",
+      "next": "取满负载班次的现场日志，记录温度、模型及精度。",
+      "line": 8,
+      "bound_contract": true,
+      "status": "证据不足",
+      "reason": "有相关观测，型号、工况、期间或数值边界不足以支持原句。",
+      "refs": [],
+      "observed": [],
+      "related": [
+        "T1"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "C02",
+      "text": "客户产线全天运行的板级功耗也小于 15 W。",
+      "metric": "power",
+      "scope": "field.24h",
+      "unit": "W",
+      "op": "<",
+      "value": 15,
+      "impact": "判断现场散热预算",
+      "owner": "交付组",
+      "next": "取满负载班次的现场日志，记录温度、模型及精度。",
+      "line": 8,
+      "bound_contract": true,
+      "status": "证据不足",
+      "reason": "有相关观测，型号、工况、期间或数值边界不足以支持原句。",
+      "refs": [],
+      "observed": [],
+      "related": [
+        "T1"
+      ]
+    }
+  ],
+  "bridge": null,
+  "payback": null,
+  "deliberation": {
+    "mode": "规则回放",
+    "agenda": [
+      "C02",
+      "C01"
+    ],
+    "question": null,
+    "review_id": null,
+    "events": []
+  },
+  "handoffs": [
+    [
+      "Researcher",
+      "外部资料",
+      1
+    ],
+    [
+      "Extractor",
+      "主张",
+      2
+    ],
+    [
+      "Verifier",
+      "核验",
+      2
+    ],
+    [
+      "RedTeam",
+      "补件",
+      1
+    ],
+    [
+      "Composer",
+      "待审批备忘录",
+      1
+    ]
+  ],
+  "changes": [],
+  "run_utc": "2026-12-19T17:25:21+00:00"
+}

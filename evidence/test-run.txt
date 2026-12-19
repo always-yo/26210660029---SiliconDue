@@ -1,0 +1,23 @@
+test_concurrent_or_repeated_publish_preserves_prior_output (test_system.Workflow.test_concurrent_or_repeated_publish_preserves_prior_output) ... ok
+test_declared_period (test_system.Workflow.test_declared_period) ... ok
+test_different_site_not_proof (test_system.Workflow.test_different_site_not_proof) ... ok
+test_disagreeing_sources_return_conflict (test_system.Workflow.test_disagreeing_sources_return_conflict) ... ok
+test_duplicated_claim_rejected (test_system.Workflow.test_duplicated_claim_rejected) ... ok
+test_fault_recovery_and_update (test_system.Workflow.test_fault_recovery_and_update) ... ok
+test_free_text_preserves_quoted_sentence (test_system.Workflow.test_free_text_preserves_quoted_sentence) ... ok
+test_lower_bound_not_point (test_system.Workflow.test_lower_bound_not_point) ... ok
+test_model_handoff (test_system.Workflow.test_model_handoff) ... ok
+test_model_invalid_id_is_rejected (test_system.Workflow.test_model_invalid_id_is_rejected) ... ok
+test_model_on_raw_cannot_invent_sources (test_system.Workflow.test_model_on_raw_cannot_invent_sources) ... ok
+test_modified_text_invalidates_mapping (test_system.Workflow.test_modified_text_invalidates_mapping) ... ok
+test_price_volume_reconciliation (test_system.Workflow.test_price_volume_reconciliation) ... ok
+test_print_and_markdown_share_claims (test_system.Workflow.test_print_and_markdown_share_claims) ... ok
+test_second_pack (test_system.Workflow.test_second_pack) ... ok
+test_site_threshold (test_system.Workflow.test_site_threshold) ... ok
+test_six_claim_outcomes (test_system.Workflow.test_six_claim_outcomes) ... ok
+test_synthetic_fact_in_real_case_is_rejected (test_system.Workflow.test_synthetic_fact_in_real_case_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.103s
+
+OK
