@@ -1,0 +1,95 @@
+{
+  "run_utc": "2026-12-19T17:39:30+00:00",
+  "engine": "llama.cpp b13521 CPU",
+  "weights": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runs": [
+    {
+      "intake": {
+        "method": "带编号材料",
+        "unit": "Markdown 行号"
+      },
+      "model": "llama:qwen-local",
+      "deliberation": {
+        "mode": "本地模型",
+        "agenda": [
+          "C06",
+          "C01",
+          "C02"
+        ],
+        "question": "能否提供一个客户完整班次的巡检日志，分别列明负载、有效作业时间、人工接管和补能时间？",
+        "review_id": "C06",
+        "events": [
+          "reviewer:accepted",
+          "editor:accepted"
+        ],
+        "editor_choice": [
+          "C01",
+          "C02",
+          "C03"
+        ]
+      },
+      "chosen_claims": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "approval": "待人工签批",
+      "inputs": {
+        "case.json": "f16cd1112804c4624191087adc63e7822c0a40f853537c38046c556e8c24b86c",
+        "brief.md": "b59d41999879957cffdcfe7ee2a44066e6e59fa0f7252c2e7c9571601ea7048c",
+        "robotics.json": "1309496470a8452d869023dde467b4280f4b3a805dd80041e08ba0d915fb5ae4"
+      }
+    },
+    {
+      "intake": {
+        "method": "模型选句",
+        "all": 5,
+        "selected": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "unit": "原文分句序号"
+      },
+      "model": "llama:qwen-local",
+      "deliberation": {
+        "mode": "本地模型",
+        "agenda": [
+          "C05",
+          "RAW-01",
+          "C01"
+        ],
+        "question": "能否提供首购满十二个月的工业客户清单，并逐户核对复购订单的验收和回款？",
+        "review_id": "C05",
+        "events": [
+          "reviewer:accepted",
+          "editor:accepted"
+        ],
+        "editor_choice": [
+          "RAW-01",
+          "C01",
+          "C02"
+        ]
+      },
+      "chosen_claims": [
+        "RAW-01",
+        "C01",
+        "C02",
+        "C05",
+        "RAW-05"
+      ],
+      "approval": "待人工签批",
+      "inputs": {
+        "case.json": "f16cd1112804c4624191087adc63e7822c0a40f853537c38046c556e8c24b86c",
+        "narrative.txt": "75e99435b4f7261429f899f8b49e28bbf39471eac7f8de56212c58d8477b6293",
+        "robotics.json": "1309496470a8452d869023dde467b4280f4b3a805dd80041e08ba0d915fb5ae4"
+      }
+    }
+  ]
+}

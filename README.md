@@ -48,6 +48,7 @@ git log --oneline --reverse
 
 | 目的 | 命令 |
 |---|---|
+| 复现提交的投委会样稿，无需模型权重 | `python run.py --replay` |
 | 加入实时线索 | `python run.py --mode live` |
 | 从自由文本生成 | `python run.py --raw cases/unitree/narrative.txt` |
 | 对比上一版 | `python run.py --previous examples/unitree/audit.json` |

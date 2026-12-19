@@ -7,7 +7,7 @@
   "approval": "待人工签批",
   "as_of": "输入与参考证据均为合成测试夹具。",
   "inputs": {
-    "case.json": "60039d6bb46dedc024e41240e50b9a710c07b461cc694c7ec33c8c9044e8a8a1",
+    "case.json": "193c429cc98a78965b817e32ec9850ef7f3add4afb4a5443fb3270d2a49ce5a9",
     "brief.md": "9264049ac69297a3f436ec7babe364f0aa9c2a494766fc9af2edf4f569711dd2",
     "semiconductor.json": "3cb25ba2c3c0dce3752ee692e9271bfce2fce1b7d0008e089efc80577b4c1341"
   },
@@ -56,6 +56,7 @@
     },
     {
       "id": "C02",
+      "ask": "可否提供同一模块在目标产线连续运行全天的功耗记录和温度曲线？",
       "text": "客户产线全天运行的板级功耗也小于 15 W。",
       "metric": "power",
       "scope": "field.24h",
@@ -79,6 +80,7 @@
   "risks": [
     {
       "id": "C02",
+      "ask": "可否提供同一模块在目标产线连续运行全天的功耗记录和温度曲线？",
       "text": "客户产线全天运行的板级功耗也小于 15 W。",
       "metric": "power",
       "scope": "field.24h",
@@ -139,5 +141,5 @@
     ]
   ],
   "changes": [],
-  "run_utc": "2026-12-19T17:34:21+00:00"
+  "run_utc": "2026-12-19T17:39:42+00:00"
 }

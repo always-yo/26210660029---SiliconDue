@@ -11,7 +11,7 @@ def local_chat(role, data, model):
             schema={"sentences":{"type":"array","items":{"type":"integer","enum":list(data)},"minItems":1,"maxItems":min(12,len(data))}}
         elif role=="reviewer":
             choices=[r["id"] for r in data if r["status"]!="有据支持"]
-            schema={"id":{"type":"string","enum":choices},"question":{"type":"string"}}
+            schema={"id":{"type":"string","enum":choices}}
         else:
             schema={"agenda":{"type":"array","items":{"type":"string","enum":[r["id"] for r in data["claims"]]},"minItems":1,"maxItems":3}}
         form={"type":"object","properties":schema,"required":list(schema),"additionalProperties":False}
@@ -34,20 +34,23 @@ def deliberate(ledger, risks, model=None, chat=local_chat):
     if not model:
         return result
     result["mode"] = "本地模型"
-    compact = [{k:c[k] for k in ("id","text","status","next")} for c in ledger]
+    compact = [{k:c[k] for k in ("id","text","status","next")} | {"ask":c.get("ask","可否提供能直接验证这条主张的原始记录？")} for c in ledger]
     try:
         if risks:
             reply = chat("reviewer",compact,model)
-            key, question = reply["id"],reply["question"]
-            if key not in {c["id"] for c in risks} or not isinstance(question,str) or not 2<=len(question)<=90 or question[-1] not in "？?":
+            key = reply["id"]
+            if key not in {c["id"] for c in risks}:
                 raise ValueError("反方输出越界")
+            question=next(c["ask"] for c in compact if c["id"]==key)
             result.update(review_id=key,question=question)
             result["events"].append("reviewer:accepted")
         reply = chat("editor",dict(claims=compact,review=result["question"]),model)
         order = reply["agenda"]
         if not isinstance(order,list) or not 1<=len(order)<=3 or len(set(order))!=len(order) or any(k not in ids for k in order):
             raise ValueError("编辑输出越界")
-        result["agenda"] = order
+        result["editor_choice"] = order
+        primary=result["review_id"]
+        result["agenda"] = list(dict.fromkeys(([primary] if primary else [])+order))[:3]
         result["events"].append("editor:accepted")
     except (OSError,KeyError,ValueError,TypeError,IndexError) as exc:
         result.update(mode="模型故障，规则回放",agenda=default,question=None,review_id=None)
@@ -65,7 +68,7 @@ def replay_receipt(report, receipt):
     def recorded(role, data, model):
         if role=="reviewer":
             return {"id":trace["review_id"],"question":trace["question"]}
-        return {"agenda":trace["agenda"]}
+        return {"agenda":trace.get("editor_choice",trace["agenda"])}
     result=deliberate(report["ledger"],report["risks"],receipt["model"],recorded)
     if result["mode"]!="本地模型":
         raise ValueError("已存记录未通过当前模型输出合同")

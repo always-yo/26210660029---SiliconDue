@@ -3,11 +3,11 @@
   "company": "宇树科技",
   "sector": "robotics",
   "mode": "snapshot",
-  "model": null,
+  "model": "llama:qwen-local",
   "approval": "待人工签批",
   "as_of": "财务及治理锁定 2026-06-02 上会稿；技术来源按归档页面。",
   "inputs": {
-    "case.json": "c80d8eff451043ba07137f5365fdc81ad9e0fe579f002378c323fa46b9d23b4e",
+    "case.json": "f16cd1112804c4624191087adc63e7822c0a40f853537c38046c556e8c24b86c",
     "brief.md": "b59d41999879957cffdcfe7ee2a44066e6e59fa0f7252c2e7c9571601ea7048c",
     "robotics.json": "1309496470a8452d869023dde467b4280f4b3a805dd80041e08ba0d915fb5ae4"
   },
@@ -53,6 +53,10 @@
       "note": "Spot 面向工业设施的感知与巡检。竞标时应比较传感器配置、部署和运维成本。"
     }
   ],
+  "benchmark_lens": [
+    "同型号、同负载、同路线",
+    "客户首单、验收、复购与回款"
+  ],
   "intake": {
     "method": "带编号材料",
     "unit": "Markdown 行号"
@@ -84,6 +88,7 @@
     },
     {
       "id": "C02",
+      "ask": "能否提供同型号、同配置产品连续两年的净成交价明细，以拆分降价和型号结构变化的影响？",
       "text": "2025 年宇树四足产品平均售价同比上涨。",
       "metric": "asp_growth",
       "scope": "FY2025.quadrupeds",
@@ -153,6 +158,7 @@
     },
     {
       "id": "C05",
+      "ask": "能否提供首购满十二个月的工业客户清单，并逐户核对复购订单的验收和回款？",
       "text": "工业巡检客户在首单后 12 个月内的付费复购率超过一半。",
       "metric": "repeat_rate",
       "scope": "FY2025.industrial.12m",
@@ -172,11 +178,12 @@
     },
     {
       "id": "C06",
+      "ask": "能否提供一个客户完整班次的巡检日志，分别列明负载、有效作业时间、人工接管和补能时间？",
       "text": "B2 在客户巡检线路持续作业 4 小时以上。",
       "metric": "endurance",
       "scope": "B2.customer.inspection",
       "unit": "小时",
-      "op": ">",
+      "op": ">=",
       "value": 4,
       "impact": "判断能否覆盖一个巡检班次",
       "owner": "交付组",
@@ -195,6 +202,7 @@
   "risks": [
     {
       "id": "C05",
+      "ask": "能否提供首购满十二个月的工业客户清单，并逐户核对复购订单的验收和回款？",
       "text": "工业巡检客户在首单后 12 个月内的付费复购率超过一半。",
       "metric": "repeat_rate",
       "scope": "FY2025.industrial.12m",
@@ -214,11 +222,12 @@
     },
     {
       "id": "C06",
+      "ask": "能否提供一个客户完整班次的巡检日志，分别列明负载、有效作业时间、人工接管和补能时间？",
       "text": "B2 在客户巡检线路持续作业 4 小时以上。",
       "metric": "endurance",
       "scope": "B2.customer.inspection",
       "unit": "小时",
-      "op": ">",
+      "op": ">=",
       "value": 4,
       "impact": "判断能否覆盖一个巡检班次",
       "owner": "交付组",
@@ -235,6 +244,7 @@
     },
     {
       "id": "C02",
+      "ask": "能否提供同型号、同配置产品连续两年的净成交价明细，以拆分降价和型号结构变化的影响？",
       "text": "2025 年宇树四足产品平均售价同比上涨。",
       "metric": "asp_growth",
       "scope": "FY2025.quadrupeds",
@@ -291,15 +301,23 @@
     ]
   },
   "deliberation": {
-    "mode": "规则回放",
+    "mode": "已归档的真实模型输出（离线复演）",
     "agenda": [
-      "C05",
+      "C06",
       "C01",
       "C02"
     ],
-    "question": null,
-    "review_id": null,
-    "events": []
+    "question": "能否提供一个客户完整班次的巡检日志，分别列明负载、有效作业时间、人工接管和补能时间？",
+    "review_id": "C06",
+    "events": [
+      "reviewer:accepted",
+      "editor:accepted"
+    ],
+    "editor_choice": [
+      "C01",
+      "C02",
+      "C03"
+    ]
   },
   "handoffs": [
     [
@@ -329,5 +347,5 @@
     ]
   ],
   "changes": [],
-  "run_utc": "2026-12-19T17:25:20+00:00"
+  "run_utc": "2026-12-19T17:39:43+00:00"
 }
