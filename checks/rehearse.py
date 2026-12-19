@@ -36,7 +36,9 @@ def exercise():
         assert failure["ledger"]==normal["ledger"]
         assert all(s["state"]=="不可用，保留快照" for s in failure["search"])
         assert (dest/"memo.html").is_file()
-        assert revised["changes"][0]["after"]["status"]=="与证据冲突"
+        field_change=next(c for c in revised["changes"] if c["id"]=="C02")
+        assert field_change["before"]["status"]=="证据不足"
+        assert field_change["after"]["status"]=="与证据冲突"
         damaged=case.copy()
         damaged["observations"]=[dict(case["observations"][0],source="不存在")]
         source.write_text(dumps(damaged),"utf-8")

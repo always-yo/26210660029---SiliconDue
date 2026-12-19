@@ -120,6 +120,7 @@ class Workflow(unittest.TestCase):
 
     def test_fault_recovery_and_update(self):
         trace=exercise()
-        self.assertEqual(trace["update"]["delta"][0]["id"],"C02")
+        field=next(c for c in trace["update"]["delta"] if c["id"]=="C02")
+        self.assertEqual(field["after"]["refs"],["T2"])
         self.assertFalse(trace["retry"]["partial_output"])
 
