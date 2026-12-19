@@ -12,7 +12,8 @@ from uuid import uuid4
 from silicondue.agents import compare_runs, extract, red_team, validate_sources, verify
 from silicondue.compose import html, markdown, pages
 from silicondue.metrics import payback, price_volume
-from silicondue.model import deliberate
+from silicondue.model import deliberate, local_chat
+from silicondue.intake import from_prose
 from silicondue.research import search_web
 
 ROOT = Path(__file__).resolve().parent
@@ -23,7 +24,7 @@ def load(path):
 def dumps(data):
     return json.dumps(data,ensure_ascii=False,indent=2)+"\n"
 
-def compile_case(path, mode="snapshot", model=None, previous=None):
+def compile_case(path, mode="snapshot", model=None, previous=None, raw=None):
     path=Path(path)
     case=load(path)
     sector=case["sector"]
@@ -34,8 +35,13 @@ def compile_case(path, mode="snapshot", model=None, previous=None):
     brief_path=(path.parent/case["materials"]).resolve()
     if not brief_path.is_relative_to(path.parent.resolve()):
         raise ValueError("材料须位于案例目录内")
+    brief_path=Path(raw) if raw else brief_path
     brief=brief_path.read_text("utf-8-sig")
-    claims=extract(brief,case["contracts"])
+    if raw:
+        claims,intake=from_prose(brief,case["contracts"],model,local_chat)
+    else:
+        claims=extract(brief,case["contracts"])
+        intake={"method":"带编号材料","unit":"Markdown 行号"}
     findings=search_web(case["search"],pack) if mode=="live" else []
     bridge, computed=price_volume(case["finance"])
     facts=case["observations"]+computed
@@ -48,7 +54,7 @@ def compile_case(path, mode="snapshot", model=None, previous=None):
     report=dict(schema=1,company=case["company"],sector=sector,mode=mode,
                 model=model,approval="待人工签批",as_of=case["basis"],
                 inputs={p.name:digest(p) for p in (path,brief_path,pack_path)},
-                source_register=case["sources"],search=findings,ledger=ledger,risks=risks,
+                source_register=case["sources"],intake=intake,search=findings,ledger=ledger,risks=risks,
                 bridge=bridge,payback=payback(case["scenario"]),deliberation=decision,
                 handoffs=[["Researcher","外部资料",len(sources)],["Extractor","主张",len(claims)],
                           ["Verifier","核验",len(ledger)],["RedTeam","补件",len(risks)],
@@ -76,13 +82,14 @@ def main():
     p=argparse.ArgumentParser(description="芯鉴：由双源材料生成可审计的投委会讨论稿")
     p.add_argument("--case",type=Path,default=ROOT/"cases/unitree/case.json")
     p.add_argument("--mode",choices=["snapshot","live"],default="snapshot",help="归档快照或联网补充候选线索")
-    p.add_argument("--model",help="已在本机 Ollama 安装的模型名，启用红队与编辑模型")
+    p.add_argument("--model",help="本机 Ollama 模型名或 llama:别名（llama.cpp 端口 18765）")
+    p.add_argument("--raw",type=Path,help="可选自由文本，模型选句或离线逐句保留")
     p.add_argument("--previous",type=Path,help="同一标的上次运行的 audit.json")
     p.add_argument("--out",type=Path,help="新的输出目录")
     a=p.parse_args()
     dest=a.out or ROOT/"runs"/(datetime.now().strftime("%Y%m%d-%H%M%S")+"-"+uuid4().hex[:6])
     try:
-        case,report=compile_case(a.case,a.mode,a.model,load(a.previous) if a.previous else None)
+        case,report=compile_case(a.case,a.mode,a.model,load(a.previous) if a.previous else None,a.raw)
         report["run_utc"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
         print(publish(case,report,dest))
     except (OSError,ValueError,KeyError,ArithmeticError,TypeError) as exc:

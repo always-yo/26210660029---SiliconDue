@@ -1,0 +1,3 @@
+fixture,scope,metric,value,unit,bound
+SYNTHETIC-24H,field.24h,power,17,W,exact
+

@@ -55,7 +55,7 @@ def pages(case, report):
         analysis.append(block("table","买方回收期敏感性",(["有效替代率","年度净节省","静态回收期"],[
             [f'{r["rate"]:g}%',f'{r["net"]/10000:.2f} 万元',f'{r["years"]:.2f} 年' if r["years"] is not None else "无法回收"] for r in pb["rows"]])))
         analysis.append(block("scenario",f'{cfg["years"]} 年回本门槛',dict(cfg=cfg,pb=pb)))
-    analysis.append(block("note","市场空间",case["market"]))
+    front.append(block("note","市场空间",case["market"]))
     s.append(("ECONOMICS","经营质量与客户回本门槛" if bridge else "商业假设与信息缺口",
               "发行人经营数据与客户侧假设采用两套口径。" if bridge else "核对付费场景与底层假设。",analysis))
     checks = [block("kpi","",[[str(counts[a]),a] for a in (SUPPORTED,CONFLICT,INSUFFICIENT)])]
@@ -87,7 +87,7 @@ def describe(entry):
 
 
 def ledger_row(c):
-    refs = "、".join(c["refs"]) or "无同口径证据"
+    refs = "、".join(c["observed"]) or "无同口径证据"
     if c["related"]:
         refs += "；相关但口径不同："+"、".join(c["related"])
     return [c["id"], c["text"], c["status"], refs]

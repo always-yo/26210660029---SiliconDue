@@ -1,8 +1,6 @@
 """证据编译与核验。主张、出处与可比条件独立建模。"""
-from pathlib import Path
 import operator
 import re
-from collections import Counter
 from urllib.parse import urlsplit
 
 from .metrics import dec
@@ -54,6 +52,8 @@ def validate_sources(case, facts):
             raise ValueError(f"未知来源 {ref}")
     for f in facts:
         dec(f["value"])
+        if sources[f["source"]]["kind"] == "合成记录" and not case.get("synthetic", False):
+            raise ValueError("合成观测只能用于明确标记的教学测试案例")
         if f["bound"] not in ("exact","gt"):
             raise ValueError("未知观测边界")
     return sources
@@ -89,7 +89,12 @@ def verify(claim, facts, sources):
     notes = [sources[r]["kind"] for r in refs]
     if notes:
         why += " 来源属性：" + "、".join(dict.fromkeys(notes)) + "。"
-    return dict(claim,status=state,reason=why,refs=refs,
+    readings=[]
+    for f in comparable:
+        n=dec(f["value"])
+        reading=("是" if n==1 else "否") if f["unit"]=="是/否" else (">" if f["bound"]=="gt" else "")+f"{n:,.2f} "+f["unit"]
+        readings.append(f["source"]+" · "+reading)
+    return dict(claim,status=state,reason=why,refs=refs,observed=readings,
                 related=list(dict.fromkeys(f["source"] for f in candidates if f not in comparable)))
 
 def red_team(ledger,pack):
@@ -106,7 +111,7 @@ def compare_runs(previous, current):
     changes = []
     for key in sorted(old.keys()|new.keys()):
         def snapshot(claim):
-            return {k:claim[k] for k in ("text","status","refs","related")} if claim else None
+            return {k:claim.get(k) for k in ("text","status","refs","related","observed")} if claim else None
         before, after = snapshot(old.get(key)), snapshot(new.get(key))
         if before != after:
             changes.append(dict(id=key,before=before,after=after))

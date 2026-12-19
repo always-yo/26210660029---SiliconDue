@@ -2,10 +2,25 @@
 import json
 from pathlib import Path
 from urllib.request import Request, urlopen
-from .agents import SUPPORTED
 
 def local_chat(role, data, model):
     prompt = (Path(__file__).resolve().parents[1]/"prompts"/(role+".txt")).read_text("utf-8")
+    if model.startswith("llama:"):
+        alias=model.split(":",1)[1]
+        if role=="extractor":
+            schema={"sentences":{"type":"array","items":{"type":"integer","enum":list(data)},"minItems":1,"maxItems":min(12,len(data))}}
+        elif role=="reviewer":
+            choices=[r["id"] for r in data if r["status"]!="有据支持"]
+            schema={"id":{"type":"string","enum":choices},"question":{"type":"string"}}
+        else:
+            schema={"agenda":{"type":"array","items":{"type":"string","enum":[r["id"] for r in data["claims"]]},"minItems":1,"maxItems":3}}
+        form={"type":"object","properties":schema,"required":list(schema),"additionalProperties":False}
+        messages=[{"role":"system","content":prompt},{"role":"user","content":json.dumps(data,ensure_ascii=False)}]
+        payload=dict(model=alias,messages=messages,max_tokens=160,temperature=0,
+                     response_format={"type":"json_schema","json_schema":{"name":role,"schema":form}})
+        req=Request("http://127.0.0.1:18765/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+        with urlopen(req,timeout=90) as res:
+            return json.loads(json.load(res)["choices"][0]["message"]["content"])
     body = dict(model=model,stream=False,format="json",options={"temperature":0},
                 messages=[{"role":"system","content":prompt},{"role":"user","content":json.dumps(data,ensure_ascii=False)}])
     req = Request("http://127.0.0.1:11434/api/chat",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"})
