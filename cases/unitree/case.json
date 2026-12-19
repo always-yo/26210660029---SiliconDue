@@ -1,0 +1,205 @@
+{
+  "company": "宇树科技",
+  "division": "四足机器人业务",
+  "sector": "robotics",
+  "edition": "FY2025 年度复盘",
+  "question": "四足机器人销量增长，能否证明工业客户会复购？",
+  "fund": "硬科技研究组（课程模拟）",
+  "vision": "在重复巡检线路上，以可验收的自主作业替代部分人工巡检。此项为研究假设。",
+  "basis": "财务及治理锁定 2026-06-02 上会稿；技术来源按归档页面。",
+  "materials": "brief.md",
+  "sources": [
+    {
+      "id": "S1",
+      "name": "宇树科技招股说明书（上会稿）",
+      "kind": "发行人披露",
+      "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202606/002178_20260602_SU4G.pdf#page=199",
+      "loc": "2026-06-02；表 1-1-138、198–199；治理见 1-1-57–58",
+      "note": "四足收入和销量按整条产品线披露。2025 年的收入与销量增速方向一致，均价较上年下降。"
+    },
+    {
+      "id": "S2",
+      "name": "宇树 B2 产品规格",
+      "kind": "厂商规格",
+      "url": "https://www.unitree.com/b2/",
+      "loc": "Endurance Ability；连续步行，20 kg 负载",
+      "note": "B2 按厂商条件负载 20 kg 可连续行走超过 4 小时。路面、步速及任务载荷会影响现场结果。"
+    },
+    {
+      "id": "S3",
+      "name": "Go2 Edu 室内自主导航实验",
+      "kind": "独立研究",
+      "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1601862/full",
+      "loc": "2025 年，§1.2 Contributions、实验部分",
+      "note": "研究团队以 Go2 Edu 在室内验证覆盖路径与导航方法。实验未测量商业客户采用或续购。"
+    },
+    {
+      "id": "S4",
+      "name": "绝影 X30 开发者手册",
+      "kind": "竞品自述",
+      "url": "https://developer.deeprobotics.cn/docs/x30/guide/product-introduction/",
+      "loc": "产品介绍 → 运动参数",
+      "note": "云深处列示有效负载 20 kg、有效负载续航 2.5 h，注明理想条件。应要求同路线复测。"
+    },
+    {
+      "id": "S5",
+      "name": "Boston Dynamics Spot",
+      "kind": "竞品自述",
+      "url": "https://bostondynamics.com/products/spot/",
+      "loc": "Spot / Inspection 应用",
+      "note": "Spot 面向工业设施的感知与巡检。竞标时应比较传感器配置、部署和运维成本。"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C01",
+      "text": "2025 年宇树四足机器人销售收入超过 6.5 亿元。",
+      "metric": "quad_revenue",
+      "scope": "FY2025.quadrupeds",
+      "unit": "万元",
+      "op": ">",
+      "value": 65000,
+      "impact": "建立品类收入基数",
+      "owner": "财务组",
+      "next": "检查品类重分类和收入确认政策。"
+    },
+    {
+      "id": "C02",
+      "text": "2025 年宇树四足产品平均售价同比上涨。",
+      "metric": "asp_growth",
+      "scope": "FY2025.quadrupeds",
+      "unit": "%",
+      "op": ">",
+      "value": 0,
+      "impact": "识别提价能力",
+      "owner": "财务组",
+      "next": "索取同型号、同配置、同渠道的两年净成交价，拆出产品组合效应。"
+    },
+    {
+      "id": "C03",
+      "text": "按厂商标称条件，B2 负载 20 kg 可连续行走超过 4 小时。",
+      "metric": "endurance",
+      "scope": "B2.vendor.20kg",
+      "unit": "小时",
+      "op": ">",
+      "value": 4,
+      "impact": "估算现场值守需求",
+      "owner": "技术组",
+      "next": "按拟采购配置，在指定路线记录任务期间的有效行走、等待和充电时间。"
+    },
+    {
+      "id": "C04",
+      "text": "独立团队用 Go2 Edu 在室内实机验证过覆盖路径导航。",
+      "metric": "indoor_trial",
+      "scope": "Go2Edu.indoor",
+      "unit": "是/否",
+      "op": "=",
+      "value": 1,
+      "impact": "确定技术证据的适用边界",
+      "owner": "技术组",
+      "next": "复查实验场景，在目标工厂用相同验收指标复测。"
+    },
+    {
+      "id": "C05",
+      "text": "工业巡检客户在首单后 12 个月内的付费复购率超过一半。",
+      "metric": "repeat_rate",
+      "scope": "FY2025.industrial.12m",
+      "unit": "%",
+      "op": ">",
+      "value": 50,
+      "impact": "决定是否投入现场商业尽调",
+      "owner": "商业组",
+      "next": "取得满 12 个月的首购客户清单；按终端客户去重，用发票、验收单及回款核对分子和分母。"
+    },
+    {
+      "id": "C06",
+      "text": "B2 在客户巡检线路持续作业 4 小时以上。",
+      "metric": "endurance",
+      "scope": "B2.customer.inspection",
+      "unit": "小时",
+      "op": ">",
+      "value": 4,
+      "impact": "判断能否覆盖一个巡检班次",
+      "owner": "交付组",
+      "next": "取得连续班次日志，说明负载、坡度、停机、人工接管和补能；请客户签认。"
+    }
+  ],
+  "observations": [
+    {
+      "source": "S2",
+      "metric": "endurance",
+      "scope": "B2.vendor.20kg",
+      "unit": "小时",
+      "value": 4,
+      "bound": "gt"
+    },
+    {
+      "source": "S3",
+      "metric": "indoor_trial",
+      "scope": "Go2Edu.indoor",
+      "unit": "是/否",
+      "value": 1,
+      "bound": "exact"
+    }
+  ],
+  "finance": {
+    "source": "S1",
+    "scope": "FY2025.quadrupeds",
+    "periods": [
+      {
+        "year": 2024,
+        "revenue": 23054.37,
+        "units": 7136,
+        "share": 59.47
+      },
+      {
+        "year": 2025,
+        "revenue": 69762.56,
+        "units": 23037,
+        "share": 41.62
+      }
+    ]
+  },
+  "team": "上会稿记载，王兴兴兼任董事长、总经理和首席技术官。访谈要分清研发路线、交付承诺与售后成本分别由谁拍板。",
+  "team_source": "S1",
+  "governance": "上会稿披露，王兴兴直接持股 23.8216%，合计控制 68.7816% 表决权。董事会如何监督研发预算和售后承诺，是创始人访谈的重点。",
+  "governance_source": "S1",
+  "terms": "历史上会稿拟发行不少于 4,044.6434 万股新股，发行价格留白（1-1-6）。本案例没有基金认购规模、估值或条款书。",
+  "terms_source": "S1",
+  "market": "可服务市场的起点是满足巡检路线、采购预算和验收要求的站点数。按站点数 × 每站可部署台数 × 单台净价估算一次性硬件机会；服务收入需另取有效合同数与年费。现有材料不足以给出全国 TAM。",
+  "competitors": [
+    [
+      "宇树 B2",
+      "工业级平台；厂商披露负载连续行走能力。",
+      "索取完整交付价格和客户路线日志。",
+      "S2"
+    ],
+    [
+      "云深处 X30",
+      "手册给出 20 kg 有效负载及 2.5 h 有效负载续航。",
+      "统一速度、地形、电池和负载后比较。",
+      "S4"
+    ],
+    [
+      "Boston Dynamics Spot",
+      "提供面向工业设施的巡检产品。",
+      "比较同任务的有效巡检点数与三年维护成本。",
+      "S5"
+    ]
+  ],
+  "scenario": {
+    "investment": 300000,
+    "runs": 300,
+    "labor": 500,
+    "opex": 45000,
+    "years": 3,
+    "utilization": [
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "search": "Unitree quadruped industrial inspection",
+  "note": "复购率和客户路线续航是模拟委托方提出的假设。整份输入由课程项目编制，未取得宇树私有 BP、客户合同或访谈。"
+}
+

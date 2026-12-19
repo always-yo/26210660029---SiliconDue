@@ -1,0 +1,70 @@
+{
+  "company": "砺算芯片（虚构）",
+  "division": "边缘推理模块",
+  "sector": "semiconductor",
+  "edition": "合成案例",
+  "question": "实验室功耗能否支撑客户现场的能效承诺？",
+  "fund": "硬科技研究组（课程模拟）",
+  "vision": "降低工业视觉终端的推理能耗。",
+  "basis": "输入与参考证据均为合成测试夹具。",
+  "materials": "brief.md",
+  "sources": [
+    {
+      "id": "T1",
+      "name": "合成实验记录 R-01",
+      "kind": "合成记录",
+      "url": "",
+      "loc": "样例温度 25°C，批量 1，INT8",
+      "note": "模拟记录给出在特定负载下的板级功耗 12 W；没有现场功耗记录。"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C01",
+      "text": "25°C、批量 1、INT8 负载下板级功耗小于 15 W。",
+      "metric": "power",
+      "scope": "lab.25C.batch1.int8",
+      "unit": "W",
+      "op": "<",
+      "value": 15,
+      "impact": "核验实验室规格",
+      "owner": "硬件组",
+      "next": "复查同批次板卡功耗仪原始记录。"
+    },
+    {
+      "id": "C02",
+      "text": "客户产线全天运行的板级功耗也小于 15 W。",
+      "metric": "power",
+      "scope": "field.24h",
+      "unit": "W",
+      "op": "<",
+      "value": 15,
+      "impact": "判断现场散热预算",
+      "owner": "交付组",
+      "next": "取满负载班次的现场日志，记录温度、模型及精度。"
+    }
+  ],
+  "observations": [
+    {
+      "source": "T1",
+      "metric": "power",
+      "scope": "lab.25C.batch1.int8",
+      "unit": "W",
+      "value": 12,
+      "bound": "exact"
+    }
+  ],
+  "finance": null,
+  "team": "案例未提供团队履历。",
+  "team_source": "",
+  "governance": "案例未提供股权表。",
+  "governance_source": "",
+  "terms": "本次为需求验证。交易字段待负责人填写。",
+  "terms_source": "",
+  "market": "待取得目标工厂数、可用工位及模块净价。",
+  "competitors": [],
+  "scenario": null,
+  "search": "edge inference chip industrial vision",
+  "note": "全部资料均为合成演示，不对应真实发行人。"
+}
+

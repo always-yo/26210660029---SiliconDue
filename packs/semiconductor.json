@@ -1,0 +1,12 @@
+{
+  "name": "半导体",
+  "lens": [
+    "同精度、同算子、同温度",
+    "良率、量产与客户验收"
+  ],
+  "search": "edge inference power benchmark",
+  "priority": [
+    "power"
+  ]
+}
+
