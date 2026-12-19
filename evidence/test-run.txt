@@ -12,12 +12,14 @@ test_model_on_raw_cannot_invent_sources (test_system.Workflow.test_model_on_raw_
 test_modified_text_invalidates_mapping (test_system.Workflow.test_modified_text_invalidates_mapping) ... ok
 test_price_volume_reconciliation (test_system.Workflow.test_price_volume_reconciliation) ... ok
 test_print_and_markdown_share_claims (test_system.Workflow.test_print_and_markdown_share_claims) ... ok
+test_replay_rechecks_editor_ids (test_system.Workflow.test_replay_rechecks_editor_ids) ... ok
+test_replay_requires_same_inputs (test_system.Workflow.test_replay_requires_same_inputs) ... ok
 test_second_pack (test_system.Workflow.test_second_pack) ... ok
 test_site_threshold (test_system.Workflow.test_site_threshold) ... ok
 test_six_claim_outcomes (test_system.Workflow.test_six_claim_outcomes) ... ok
 test_synthetic_fact_in_real_case_is_rejected (test_system.Workflow.test_synthetic_fact_in_real_case_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.103s
+Ran 20 tests in 0.077s
 
 OK

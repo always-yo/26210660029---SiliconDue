@@ -8,7 +8,7 @@ from run import ROOT, compile_case, load, publish
 from silicondue.agents import CONFLICT, INSUFFICIENT, SUPPORTED, extract, implication, verify, validate_sources
 from silicondue.intake import from_prose
 from silicondue.metrics import payback, price_volume
-from silicondue.model import deliberate
+from silicondue.model import deliberate, replay_receipt
 from silicondue.compose import markdown, pages, html
 from checks.rehearse import exercise
 
@@ -85,6 +85,17 @@ class Workflow(unittest.TestCase):
         r=deliberate(self.r["ledger"],self.r["risks"],"fixture",fake)
         self.assertEqual(r["events"],["reviewer:accepted","editor:accepted"])
         self.assertEqual(r["agenda"][0],"C05")
+
+    def test_replay_requires_same_inputs(self):
+        with self.assertRaisesRegex(ValueError,"输入版本"):
+            replay_receipt(self.r,{"inputs":{}})
+
+    def test_replay_rechecks_editor_ids(self):
+        receipt=dict(inputs=self.r["inputs"],chosen_claims=[c["id"] for c in self.r["ledger"]],
+                     model="fixture",deliberation=dict(mode="本地模型",events=["editor:accepted"],
+                     review_id="C05",question="能否提供发票？",agenda=["BAD"]))
+        with self.assertRaisesRegex(ValueError,"输出合同"):
+            replay_receipt(self.r,receipt)
 
     def test_free_text_preserves_quoted_sentence(self):
         claims,meta=from_prose("请核验。"+self.case["contracts"][1]["text"],self.case["contracts"],

@@ -12,7 +12,7 @@ from uuid import uuid4
 from silicondue.agents import compare_runs, extract, red_team, validate_sources, verify
 from silicondue.compose import html, markdown, pages
 from silicondue.metrics import payback, price_volume
-from silicondue.model import deliberate, local_chat
+from silicondue.model import deliberate, local_chat, replay_receipt
 from silicondue.intake import from_prose
 from silicondue.research import search_web
 
@@ -82,7 +82,9 @@ def main():
     p=argparse.ArgumentParser(description="芯鉴：由双源材料生成可审计的投委会讨论稿")
     p.add_argument("--case",type=Path,default=ROOT/"cases/unitree/case.json")
     p.add_argument("--mode",choices=["snapshot","live"],default="snapshot",help="归档快照或联网补充候选线索")
-    p.add_argument("--model",help="本机 Ollama 模型名或 llama:别名（llama.cpp 端口 18765）")
+    inference=p.add_mutually_exclusive_group()
+    inference.add_argument("--model",help="本机 Ollama 模型名或 llama:别名（llama.cpp 端口 18765）")
+    inference.add_argument("--replay",action="store_true",help="对相同的宇树编号样本离线复演已归档的模型交接")
     p.add_argument("--raw",type=Path,help="可选自由文本，模型选句或离线逐句保留")
     p.add_argument("--previous",type=Path,help="同一标的上次运行的 audit.json")
     p.add_argument("--out",type=Path,help="新的输出目录")
@@ -90,6 +92,10 @@ def main():
     dest=a.out or ROOT/"runs"/(datetime.now().strftime("%Y%m%d-%H%M%S")+"-"+uuid4().hex[:6])
     try:
         case,report=compile_case(a.case,a.mode,a.model,load(a.previous) if a.previous else None,a.raw)
+        if a.replay:
+            receipt=load(ROOT/"evidence/local-model.json")["runs"][0]
+            report["deliberation"]=replay_receipt(report,receipt)
+            report["model"]=receipt["model"]
         report["run_utc"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
         print(publish(case,report,dest))
     except (OSError,ValueError,KeyError,ArithmeticError,TypeError) as exc:

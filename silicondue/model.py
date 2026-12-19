@@ -54,3 +54,21 @@ def deliberate(ledger, risks, model=None, chat=local_chat):
         result["events"].append("fallback:"+type(exc).__name__)
     return result
 
+def replay_receipt(report, receipt):
+    """仅对同输入、同台账顺序的已接受记录复演，同时重跑输出合同检查。"""
+    ids=[c["id"] for c in report["ledger"]]
+    if report["inputs"]!=receipt["inputs"] or ids!=receipt["chosen_claims"]:
+        raise ValueError("输入版本或台账已变，请重新运行模型")
+    trace=receipt["deliberation"]
+    if trace["mode"]!="本地模型" or "editor:accepted" not in trace["events"]:
+        raise ValueError("记录中没有完整的模型交接")
+    def recorded(role, data, model):
+        if role=="reviewer":
+            return {"id":trace["review_id"],"question":trace["question"]}
+        return {"agenda":trace["agenda"]}
+    result=deliberate(report["ledger"],report["risks"],receipt["model"],recorded)
+    if result["mode"]!="本地模型":
+        raise ValueError("已存记录未通过当前模型输出合同")
+    result["mode"]="已归档的真实模型输出（离线复演）"
+    return result
+
